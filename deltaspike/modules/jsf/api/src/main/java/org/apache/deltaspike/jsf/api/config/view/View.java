@@ -33,6 +33,7 @@ import java.lang.annotation.Retention;
 import java.lang.annotation.Target;
 import java.lang.reflect.Modifier;
 import java.util.Iterator;
+import java.util.Locale;
 import java.util.Set;
 
 import static java.lang.annotation.ElementType.TYPE;
@@ -400,7 +401,7 @@ public @interface View
             {
                 this.defaultValueReplaced = true;
                 String className = viewConfigNode.getSource().getSimpleName();
-                name = className.substring(0, 1).toLowerCase() + className.substring(1);
+                name = className.substring(0, 1).toLowerCase(Locale.ROOT) + className.substring(1);
             }
 
             return name;

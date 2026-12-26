@@ -22,6 +22,7 @@ import org.apache.deltaspike.core.spi.config.view.ViewConfigNode;
 import org.apache.deltaspike.jsf.api.config.view.Folder;
 
 import java.lang.annotation.Annotation;
+import java.util.Locale;
 
 public abstract class NamingConventionUtils
 {
@@ -59,7 +60,7 @@ public abstract class NamingConventionUtils
         if (folderName == null)
         {
             folderName = node.getSource().getSimpleName();
-            folderName = "./" + folderName.substring(0, 1).toLowerCase() + folderName.substring(1) + "/";
+            folderName = "./" + folderName.substring(0, 1).toLowerCase(Locale.ROOT) + folderName.substring(1) + "/";
         }
 
         //@Folder found and no relative path
