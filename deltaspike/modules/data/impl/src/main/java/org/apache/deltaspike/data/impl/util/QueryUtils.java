@@ -19,6 +19,7 @@
 package org.apache.deltaspike.data.impl.util;
 
 import java.text.MessageFormat;
+import java.util.Locale;
 import org.apache.deltaspike.core.util.StringUtils;
 
 public final class QueryUtils
@@ -42,9 +43,9 @@ public final class QueryUtils
         }
         if (value.length() == 1)
         {
-            return value.toLowerCase();
+            return value.toLowerCase(Locale.ROOT);
         }
-        return value.substring(0, 1).toLowerCase() + value.substring(1);
+        return value.substring(0, 1).toLowerCase(Locale.ROOT) + value.substring(1);
     }
 
     public static boolean isString(Object value)
